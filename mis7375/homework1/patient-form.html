@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<!--
+Program name: patient-form.html
+Author: Max Mani
+Date created: 12/17/2026
+Date last edited: 12/17/2026
+Version: 1.0
+Description: Client-side patient registration form with demographic and health fields.
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient registration | Harborline Medical</title>
+    <link href="style.css" rel="stylesheet">
+</head>
+<body>
+<!-- Top division: company logo, name and dynamic client date -->
+<div id="banner">
+    <div class="brand"><img src="logo.png" alt="Harborline Medical logo" width="64" height="64">
+        <div><h1>Harborline Medical</h1><p>Patient services &amp; registration</p></div>
+    </div>
+    <p class="today">Today is: <span id="current-date"></span></p>
+    <script>
+        // Display the date from the patient's own browser.
+        document.getElementById("current-date").textContent = new Date().toLocaleDateString("en-US", {weekday: "long", month: "long", day: "numeric", year: "numeric"});
+    </script>
+</div>
+<!-- Middle division: patient registration form -->
+<div id="main-content">
+    <div class="intro"><p class="eyebrow">NEW PATIENT ACCOUNT</p><h2>Patient registration</h2><p>Complete the form to demonstrate registration. Fields marked <span class="required">*</span> are required.</p></div>
+    <p class="notice"><strong>Classroom demonstration:</strong> Use fictional information only. No patient data is saved or sent to a server.</p>
+    <!-- No method attribute: HW1 is client-side only. -->
+    <form id="patient-form" action="thankyou.html">
+        <table class="form-table" aria-label="Patient registration fields">
+            <colgroup><col span="6"></colgroup>
+<tr class="section-row"><th colspan="6" scope="colgroup">01 Personal information</th></tr>
+<tr><td colspan="2"><label for="first_name">First name <span class="required">*</span></label><input id="first_name" name="first_name" type="text" maxlength="30" autocomplete="given-name" required></td><td colspan="1"><label for="middle_initial">Middle initial</label><input id="middle_initial" name="middle_initial" type="text" maxlength="1" pattern="[A-Za-z]" autocomplete="additional-name"></td><td colspan="3"><label for="last_name">Last name <span class="required">*</span></label><input id="last_name" name="last_name" type="text" maxlength="30" autocomplete="family-name" required></td></tr>
+<tr><td colspan="3"><label for="dob">Date of birth (MM/DD/YYYY) <span class="required">*</span></label><input id="dob" name="dob" type="text" maxlength="10" placeholder="MM/DD/YYYY" inputmode="numeric" pattern="[0-9]{2}/[0-9]{2}/[0-9]{4}" title="Use MM/DD/YYYY" required></td><td colspan="3"><label for="ssn">Social Security number (demo only) <span class="required">*</span></label><input id="ssn" name="ssn" type="password" minlength="9" maxlength="11" pattern="[0-9]{9}|[0-9]{3}-[0-9]{2}-[0-9]{4}" inputmode="numeric" autocomplete="off" title="Enter 9 digits or XXX-XX-XXXX" required></td></tr>
+<tr class="section-row"><th colspan="6" scope="colgroup">02 Contact information</th></tr>
+<tr><td colspan="3"><label for="address1">Address line 1 <span class="required">*</span></label><input id="address1" name="address1" type="text" maxlength="30" autocomplete="address-line1" required></td><td colspan="3"><label for="address2">Address line 2</label><input id="address2" name="address2" type="text" maxlength="30" autocomplete="address-line2"></td></tr>
+<tr><td colspan="2"><label for="city">City <span class="required">*</span></label><input id="city" name="city" type="text" maxlength="30" autocomplete="address-level2" required></td><td colspan="2"><label for="state">State / territory <span class="required">*</span></label><select id="state" name="state" required autocomplete="address-level1"><option value="" selected disabled>Choose state</option><option value="AL">Alabama</option><option value="AK">Alaska</option><option value="AZ">Arizona</option><option value="AR">Arkansas</option><option value="CA">California</option><option value="CO">Colorado</option><option value="CT">Connecticut</option><option value="DE">Delaware</option><option value="DC">District of Columbia</option><option value="FL">Florida</option><option value="GA">Georgia</option><option value="HI">Hawaii</option><option value="ID">Idaho</option><option value="IL">Illinois</option><option value="IN">Indiana</option><option value="IA">Iowa</option><option value="KS">Kansas</option><option value="KY">Kentucky</option><option value="LA">Louisiana</option><option value="ME">Maine</option><option value="MD">Maryland</option><option value="MA">Massachusetts</option><option value="MI">Michigan</option><option value="MN">Minnesota</option><option value="MS">Mississippi</option><option value="MO">Missouri</option><option value="MT">Montana</option><option value="NE">Nebraska</option><option value="NV">Nevada</option><option value="NH">New Hampshire</option><option value="NJ">New Jersey</option><option value="NM">New Mexico</option><option value="NY">New York</option><option value="NC">North Carolina</option><option value="ND">North Dakota</option><option value="OH">Ohio</option><option value="OK">Oklahoma</option><option value="OR">Oregon</option><option value="PA">Pennsylvania</option><option value="PR">Puerto Rico</option><option value="RI">Rhode Island</option><option value="SC">South Carolina</option><option value="SD">South Dakota</option><option value="TN">Tennessee</option><option value="TX">Texas</option><option value="UT">Utah</option><option value="VT">Vermont</option><option value="VA">Virginia</option><option value="WA">Washington</option><option value="WV">West Virginia</option><option value="WI">Wisconsin</option><option value="WY">Wyoming</option></select></td><td colspan="2"><label for="zip">ZIP code <span class="required">*</span></label><input id="zip" name="zip" type="text" inputmode="numeric" maxlength="10" pattern="[0-9]{5}(-[0-9]{4})?" title="Use 12345 or 12345-6789" autocomplete="postal-code" required></td></tr>
+<tr><td colspan="6"><label for="email">Email address <span class="required">*</span></label><input id="email" name="email" type="email" maxlength="254" autocomplete="email" pattern="[^@\s]+@[^@\s]+\.[A-Za-z0-9]+" placeholder="name@example.com" required></td></tr>
+<tr class="section-row"><th colspan="6" scope="colgroup">03 Health information</th></tr>
+<tr><td colspan="6"><fieldset><legend>Gender <span class="required">*</span></legend><div class="choices"><label><input type="radio" name="gender" value="male" required> Male</label><label><input type="radio" name="gender" value="female" required> Female</label><label><input type="radio" name="gender" value="other" required> Other</label><label><input type="radio" name="gender" value="prefer_not_to_say" required> Prefer not to say</label></div></fieldset></td></tr>
+<tr><td colspan="3"><fieldset><legend>Have you been vaccinated? <span class="required">*</span></legend><div class="choices"><label><input type="radio" name="vaccinated" value="yes" required> Yes</label><label><input type="radio" name="vaccinated" value="no" required> No</label><label><input type="radio" name="vaccinated" value="unknown" required> Unsure</label></div></fieldset></td><td colspan="3"><fieldset><legend>Do you have health insurance? <span class="required">*</span></legend><div class="choices"><label><input type="radio" name="insured" value="yes" required> Yes</label><label><input type="radio" name="insured" value="no" required> No</label></div></fieldset></td></tr>
+<tr><td colspan="6"><fieldset><legend>Medical history (check all that apply)</legend><div class="check-grid"><label><input type="checkbox" name="asthma" value="true"> Asthma</label><label><input type="checkbox" name="diabetes" value="true"> Diabetes</label><label><input type="checkbox" name="hypertension" value="true"> High blood pressure</label><label><input type="checkbox" name="allergies" value="true"> Allergies</label><label><input type="checkbox" name="heart_disease" value="true"> Heart disease</label><label><input type="checkbox" name="arthritis" value="true"> Arthritis</label></div><small>Leave unchecked if none apply.</small></fieldset></td></tr>
+<tr><td colspan="6"><label for="symptoms">Current symptoms or reason for visit</label><textarea id="symptoms" name="symptoms" rows="3" cols="50" maxlength="1000" placeholder="Describe your symptoms (optional)."></textarea></td></tr>
+<tr><td colspan="6"><label for="health_rating">How do you feel today? <output id="rating-value" for="health_rating">5</output>/10</label><input type="range" name="health_rating" id="health_rating" min="1" max="10" value="5" step="1"><div class="range-labels"><span>1 – Very poor</span><span>10 – Excellent</span></div></td></tr>
+<tr class="section-row"><th colspan="6" scope="colgroup">04 Account setup</th></tr>
+<tr><td colspan="2"><label for="user_id">Desired user ID <span class="required">*</span></label><input id="user_id" name="user_id" type="text" maxlength="20" pattern="[A-Za-z0-9_]{1,20}" title="Letters, digits and underscores only" autocomplete="username" required></td><td colspan="2"><label for="password">Password <span class="required">*</span></label><input id="password" name="password" type="password" minlength="8" maxlength="64" autocomplete="new-password" required></td><td colspan="2"><label for="confirm_password">Re-enter password <span class="required">*</span></label><input id="confirm_password" name="confirm_password" type="password" minlength="8" maxlength="64" autocomplete="new-password" required></td></tr>
+        </table>
+        <!-- Form actions: HTML validation runs before navigation. -->
+        <div class="actions"><button type="reset" class="secondary">Clear and start over</button><button type="submit" id="submit-button" disabled>Submit registration</button></div>
+        <noscript><p>Enable JavaScript to submit this classroom demonstration safely.</p></noscript>
+    </form>
+</div>
+<script>
+    // Update the slider and check the date and password confirmation.
+    const form = document.getElementById("patient-form");
+    const dob = document.getElementById("dob");
+    const password = document.getElementById("password");
+    const confirmPassword = document.getElementById("confirm_password");
+    const rating = document.getElementById("health_rating");
+    const ratingValue = document.getElementById("rating-value");
+    function checkDOB() {
+        dob.setCustomValidity("");
+        if (!dob.value || !/^\d{2}\/\d{2}\/\d{4}$/.test(dob.value)) return;
+        const [month, day, year] = dob.value.split("/").map(Number);
+        const date = new Date(0);
+        date.setFullYear(year, month - 1, day);
+        date.setHours(0, 0, 0, 0);
+        if (year < 1 || date.getFullYear() !== year || date.getMonth() !== month - 1 || date.getDate() !== day || date > new Date()) {
+            dob.setCustomValidity("Enter a valid birth date that is not in the future.");
+        }
+    }
+    function checkPasswords() {
+        confirmPassword.setCustomValidity(confirmPassword.value && password.value !== confirmPassword.value ? "Passwords must match." : "");
+    }
+    dob.addEventListener("input", checkDOB);
+    password.addEventListener("input", checkPasswords);
+    confirmPassword.addEventListener("input", checkPasswords);
+    rating.addEventListener("input", function () { ratingValue.value = rating.value; });
+    form.addEventListener("reset", function () {
+        dob.setCustomValidity(""); confirmPassword.setCustomValidity(""); ratingValue.value = rating.defaultValue;
+    });
+    form.addEventListener("submit", function (event) {
+        // Prevent default GET submission: never place sensitive values in the URL.
+        event.preventDefault();
+        checkDOB(); checkPasswords();
+        if (form.reportValidity()) window.location.assign(form.getAttribute("action"));
+    });
+    // Enable submission only after the safe handler is installed.
+    document.getElementById("submit-button").disabled = false;
+</script>
+<!-- Bottom division: contact link and practice information -->
+<div id="footer">
+    <div><strong>Harborline Medical</strong><br>Patient Services | Boston, MA<br>Fictional classroom practice</div>
+    <a class="contact" href="contact.html">Contact Us</a>
+    <p>MIS 7375 &bull; Homework 1<br>Educational demonstration only</p>
+</div>
+</body>
+</html>
+<!-- End of document -->
