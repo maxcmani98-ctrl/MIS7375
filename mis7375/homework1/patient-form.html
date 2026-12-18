@@ -1,12 +1,4 @@
 <!DOCTYPE html>
-<!--
-Program name: patient-form.html
-Author: Max Mani
-Date created: 12/17/2026
-Date last edited: 12/17/2026
-Version: 1.0
-Description: Client-side patient registration form with demographic and health fields.
--->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -15,22 +7,22 @@ Description: Client-side patient registration form with demographic and health f
     <link href="style.css" rel="stylesheet">
 </head>
 <body>
-<!-- Top division: company logo, name and dynamic client date -->
+
 <div id="banner">
     <div class="brand"><img src="logo.png" alt="Harborline Medical logo" width="64" height="64">
         <div><h1>Harborline Medical</h1><p>Patient services &amp; registration</p></div>
     </div>
     <p class="today">Today is: <span id="current-date"></span></p>
     <script>
-        // Display the date from the patient's own browser.
+
         document.getElementById("current-date").textContent = new Date().toLocaleDateString("en-US", {weekday: "long", month: "long", day: "numeric", year: "numeric"});
     </script>
 </div>
-<!-- Middle division: patient registration form -->
+
 <div id="main-content">
     <div class="intro"><p class="eyebrow">NEW PATIENT ACCOUNT</p><h2>Patient registration</h2><p>Complete the form to demonstrate registration. Fields marked <span class="required">*</span> are required.</p></div>
     <p class="notice"><strong>Classroom demonstration:</strong> Use fictional information only. No patient data is saved or sent to a server.</p>
-    <!-- No method attribute: HW1 is client-side only. -->
+
     <form id="patient-form" action="thankyou.html">
         <table class="form-table" aria-label="Patient registration fields">
             <colgroup><col span="6"></colgroup>
@@ -50,13 +42,13 @@ Description: Client-side patient registration form with demographic and health f
 <tr class="section-row"><th colspan="6" scope="colgroup">04 Account setup</th></tr>
 <tr><td colspan="2"><label for="user_id">Desired user ID <span class="required">*</span></label><input id="user_id" name="user_id" type="text" maxlength="20" pattern="[A-Za-z0-9_]{1,20}" title="Letters, digits and underscores only" autocomplete="username" required></td><td colspan="2"><label for="password">Password <span class="required">*</span></label><input id="password" name="password" type="password" minlength="8" maxlength="64" autocomplete="new-password" required></td><td colspan="2"><label for="confirm_password">Re-enter password <span class="required">*</span></label><input id="confirm_password" name="confirm_password" type="password" minlength="8" maxlength="64" autocomplete="new-password" required></td></tr>
         </table>
-        <!-- Form actions: HTML validation runs before navigation. -->
+   
         <div class="actions"><button type="reset" class="secondary">Clear and start over</button><button type="submit" id="submit-button" disabled>Submit registration</button></div>
         <noscript><p>Enable JavaScript to submit this classroom demonstration safely.</p></noscript>
     </form>
 </div>
 <script>
-    // Update the slider and check the date and password confirmation.
+   
     const form = document.getElementById("patient-form");
     const dob = document.getElementById("dob");
     const password = document.getElementById("password");
@@ -85,15 +77,15 @@ Description: Client-side patient registration form with demographic and health f
         dob.setCustomValidity(""); confirmPassword.setCustomValidity(""); ratingValue.value = rating.defaultValue;
     });
     form.addEventListener("submit", function (event) {
-        // Prevent default GET submission: never place sensitive values in the URL.
+      
         event.preventDefault();
         checkDOB(); checkPasswords();
         if (form.reportValidity()) window.location.assign(form.getAttribute("action"));
     });
-    // Enable submission only after the safe handler is installed.
+  
     document.getElementById("submit-button").disabled = false;
 </script>
-<!-- Bottom division: contact link and practice information -->
+
 <div id="footer">
     <div><strong>Harborline Medical</strong><br>Patient Services | Boston, MA<br>Fictional classroom practice</div>
     <a class="contact" href="contact.html">Contact Us</a>
@@ -101,4 +93,3 @@ Description: Client-side patient registration form with demographic and health f
 </div>
 </body>
 </html>
-<!-- End of document -->
