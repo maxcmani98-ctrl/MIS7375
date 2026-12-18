@@ -1,13 +1,5 @@
 <!DOCTYPE html>
 
-<!--
-Program name: patient-form.html
-Author: Max Mani
-Date created: 12/17/2026
-Date last edited: 12/17/2026
-Version: 2.0
-Description: Homework 2: patient registration with HTML validation, normalization and review.
--->
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
@@ -16,19 +8,19 @@ Description: Homework 2: patient registration with HTML validation, normalizatio
 <link href="style.css" rel="stylesheet"/>
 </head>
 <body>
-<!-- Top division: company logo, name and dynamic client date -->
+
 <div id="banner">
 <div class="brand"><img alt="Harborline Medical logo" height="64" src="logo.png" width="64"/>
 <div><h1>Harborline Medical</h1><p>Patient services &amp; registration</p></div>
 </div>
 <p class="today">Today is: <span id="current-date"></span></p>
-<!-- Client date is populated by script.js. -->
+
 </div>
-<!-- Middle division: patient registration form -->
+
 <div id="main-content">
 <div class="intro"><p class="eyebrow">NEW PATIENT ACCOUNT | STEP 1</p><h2>Patient registration</h2><p>Complete the form, select Review to inspect your entries, then submit. Fields marked <span class="required">*</span> are required.</p></div>
 <p class="notice"><strong>Classroom demonstration:</strong> Use fictional information only. No patient data is saved or sent to a server.</p>
-<!-- No method attribute: the external script intercepts submission and navigates without data. -->
+
 <form action="thankyou.html" id="patient-form">
 <table aria-label="Patient registration fields" class="form-table">
 <colgroup><col span="6"/></colgroup>
@@ -49,11 +41,11 @@ Description: Homework 2: patient registration with HTML validation, normalizatio
 <tr class="section-row"><th colspan="6" scope="colgroup">05 Account setup</th></tr>
 <tr><td colspan="2"><label for="user_id">Desired user ID <span class="required">*</span></label><input aria-describedby="error-user_id" autocomplete="username" id="user_id" maxlength="30" minlength="5" name="user_id" pattern="[A-Za-z_\-][A-Za-z0-9_\-]{4,29}" required="" title="5 to 30 letters, digits, underscores or hyphens; first character cannot be a digit. Converted to lowercase." type="text"/><span aria-live="polite" class="field-error" id="error-user_id"></span></td><td colspan="2"><label for="password">Password <span class="required">*</span></label><input aria-describedby="error-password" autocomplete="new-password" id="password" maxlength="30" minlength="8" name="password" pattern='(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])(?=.*[!@#%\^&amp;*\(\)\-_+=\/&lt;&gt;.,`~])[^\s"]{8,30}' required="" title="8 to 30 characters: uppercase, lowercase, digit and approved punctuation; no spaces, double quotes or identifying name/user ID fragments." type="password"/><span aria-live="polite" class="field-error" id="error-password"></span><small>Use 8-30 characters with uppercase, lowercase, a number and punctuation. Avoid your name or user ID.</small></td><td colspan="2"><label for="confirm_password">Re-enter password <span class="required">*</span></label><input aria-describedby="error-confirm_password" autocomplete="new-password" id="confirm_password" maxlength="30" minlength="8" name="confirm_password" pattern='(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])(?=.*[!@#%\^&amp;*\(\)\-_+=\/&lt;&gt;.,`~])[^\s"]{8,30}' required="" title="Re-enter the exact same password." type="password"/><span aria-live="polite" class="field-error" id="error-confirm_password"></span></td></tr>
 </table>
-<!-- Form actions: HTML validation runs before navigation. -->
+
 <div class="actions"><button class="secondary" type="reset">Clear and start over</button><button class="secondary" disabled="" id="review-button" type="button">Review</button><button disabled="" id="submit-button" type="submit">Submit registration</button></div>
 <noscript><p>Enable JavaScript to submit this classroom demonstration safely.</p></noscript>
 </form>
-<!-- Same-page review: existing form stays in place; no page rewrite or sensitive values. -->
+
 <div aria-labelledby="review-heading" class="review-panel" hidden="" id="review-panel" tabindex="-1">
 <p class="eyebrow">STEP 2 | VERIFY YOUR INFORMATION</p>
 <h2 id="review-heading">Please review this information</h2>
@@ -64,7 +56,7 @@ Description: Homework 2: patient registration with HTML validation, normalizatio
 </div>
 </div>
 <script src="script.js"></script>
-<!-- Bottom division: contact link and practice information -->
+
 <div id="footer">
 <div><strong>Harborline Medical</strong><br/>Patient Services | Boston, MA<br/>Fictional classroom practice</div>
 <a class="contact" href="contact.html">Contact Us</a>
@@ -72,4 +64,3 @@ Description: Homework 2: patient registration with HTML validation, normalizatio
 </div>
 </body>
 </html>
-<!-- End of document -->
