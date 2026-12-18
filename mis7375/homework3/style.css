@@ -1,0 +1,89 @@
+/*
+Program name: style.css
+Author: Max Mani
+Date created: 12/17/2026
+Date last edited: 12/17/2026
+Version: 3.0
+Description: External stylesheet for Harborline Medical pages.
+*/
+/* Tag selectors: typography and background */
+* { box-sizing: border-box; }
+body { margin: 0; background: #edf4f5; color: #263e4b; font: 16px/1.5 Arial, Helvetica, sans-serif; }
+h1, h2, th { font-family: Georgia, "Times New Roman", serif; color: #143d4a; }
+h1 { margin: 0; font-size: 32px; }
+h2 { margin: 0 0 8px; font-size: 30px; }
+p { margin: 0 0 12px; }
+a:link { color: #08656a; }
+a:visited { color: #634689; }
+/* ID selectors: page structure */
+#banner { background: #143d4a; color: #f2fafa; padding: 24px max(24px, calc((100% - 1000px) / 2)); display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+#banner h1 { color: #fff; }
+#banner p { margin: 0; }
+#main-content { max-width: 1000px; margin: 28px auto; padding: 30px; background: #fff; border: 1px solid #c8dcdf; border-radius: 14px; }
+#footer { background: #dcebec; border-top: 1px solid #b9d0d3; padding: 24px max(24px, calc((100% - 1000px) / 2)); display: flex; gap: 24px; justify-content: space-between; align-items: center; color: #294b56; font-size: 14px; }
+#footer p { margin: 0; }
+/* Class selectors: branded details and table layout */
+.brand { display: flex; align-items: center; gap: 14px; }
+.brand img { flex: none; }
+.today { font-size: 14px; text-align: right; }
+.eyebrow { color: #08656a; font-size: 12px; letter-spacing: 1.5px; font-weight: bold; }
+.required { color: #a13535; }
+.notice { background: #edf6f5; padding: 13px 15px; border-left: 4px solid #168278; font-size: 14px; }
+.form-table { width: 100%; table-layout: fixed; border-collapse: collapse; }
+.form-table col { width: 16.6667%; }
+.form-table td { padding: 8px 10px; vertical-align: top; }
+.section-row th { text-align: left; background: #dcebec; padding: 10px; border-top: 12px solid white; font-size: 19px; }
+label, legend { display: block; font-weight: bold; font-size: 14px; margin-bottom: 5px; }
+input, select, textarea, button { font: inherit; }
+input[type="text"], input[type="email"], input[type="password"], select, textarea { width: 100%; min-width: 0; border: 1px solid #9eb8bf; border-radius: 5px; padding: 9px 10px; background: #fff; color: #203842; }
+input:focus, select:focus, textarea:focus, button:focus-visible, a:focus-visible { outline: 3px solid #67bdb5; outline-offset: 2px; }
+textarea { resize: vertical; }
+fieldset { border: 1px solid #c8dcdf; border-radius: 6px; padding: 10px; margin: 0; min-width: 0; }
+.choices { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.check-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px 14px; }
+.choices label, .check-grid label { font-weight: normal; display: flex; align-items: center; gap: 7px; margin: 0; }
+input[type="checkbox"], input[type="radio"], input[type="range"] { accent-color: #08656a; }
+/* Name/attribute selectors: field-specific formatting */
+input[name="middle_initial"] { text-transform: uppercase; }
+input[name="health_rating"] { width: 100%; }
+.range-labels { display: flex; justify-content: space-between; font-size: 13px; }
+output { font-weight: bold; color: #08656a; }
+.actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 12px; padding: 20px 10px 0; }
+button, a.contact { border: 1px solid #08656a; background: #08656a; color: white; padding: 10px 18px; border-radius: 6px; cursor: pointer; font-weight: bold; text-decoration: none; display: inline-block; }
+a.contact:visited { color: #f0e5ff; }
+button.secondary { background: white; color: #08656a; }
+button:hover, a.contact:hover { background: #124953; color: white; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+.confirmation { min-height: 280px; }
+/* Responsive stacking while preserving the desktop table layout. */
+@media (max-width: 700px) {
+  #banner, #footer { flex-direction: column; align-items: flex-start; }
+  .today { text-align: left; }
+  #main-content { margin: 12px; padding: 15px; }
+  .form-table, .form-table tbody, .form-table tr, .form-table td, .form-table th { display: block; width: 100%; }
+  .form-table colgroup { display: none; }
+  .check-grid { grid-template-columns: 1fr 1fr; }
+}
+/* End of stylesheet */
+
+/* Homework 3: validation feedback and same-page review. */
+input[type="date"], input[type="tel"] { width:100%; min-width:0; border:1px solid #9eb8bf; border-radius:5px; padding:9px 10px; background:white; color:#203842; }
+.field-error { display:block; color:#a13535; font-size:13px; margin-top:4px; }
+[aria-invalid="true"] { border-color:#a13535 !important; }
+.review-panel { border-top:3px solid #168278; margin-top:30px; padding-top:22px; }
+.review-scroll { overflow-x:auto; }
+.review-table { border-collapse:collapse; width:100%; table-layout:fixed; font-size:14px; }
+.review-table th,.review-table td { padding:10px; text-align:left; border-bottom:1px solid #c8dcdf; vertical-align:top; overflow-wrap:anywhere; white-space:pre-wrap; }
+.review-table th { background:#dcebec; }
+.review-table th:first-child { width:28%; } .review-table th:last-child { width:32%; }
+.review-pass { color:#08656a; font-weight:bold; } .review-fail { color:#a13535; font-weight:bold; }
+#review-summary { font-weight:bold; }
+[hidden] { display:none !important; }
+
+/* Homework 3: reserve warning space and show validation state. */
+.field-hint {display:block; font-size:12px; color:#42616d; line-height:1.35; margin:5px 0 0;}
+.field-error {min-height:2.8em; line-height:1.35; overflow-wrap:anywhere;}
+.form-table td {padding:6px 10px;}
+.validation-status {margin:16px 10px 0; padding:10px 12px; border:1px solid #c8dcdf; border-radius:6px; background:#f4f8f8; min-height:48px;}
+.actions {padding-top:10px;}
+/* End of Homework 3 stylesheet */
